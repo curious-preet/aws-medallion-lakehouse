@@ -4,10 +4,12 @@
 
 The AWS Medallion Lakehouse supports business intelligence through Amazon QuickSight.
 
-Two dashboards were developed using custom Amazon Athena queries over the Gold-layer Apache Iceberg tables.
+Two dashboards were developed using custom Amazon Athena queries over Gold-layer Apache Iceberg tables.
 
 - E-Commerce Executive Dashboard
 - Marketing Funnel Analytics Dashboard
+
+The exported dashboard reports are included in this repository.
 
 ## 2. Analytics Architecture
 
@@ -25,13 +27,13 @@ flowchart LR
 
 Provide an executive view of sales performance, product categories, customer behavior and geographic revenue distribution.
 
-### Dashboard Pages
+### Dashboard Reports
 
-| Page | Purpose |
+| Report | Business Focus |
 |---|---|
-| Sales Performance Overview | Monitor revenue, orders and sales trends |
-| Product Performance and Category Analysis | Identify leading products and categories |
-| Customer Insights and RFM Segmentation | Analyze customer purchasing behavior |
+| [Sales Performance Overview](dashboards/ecommerce/Sales_Performance_Overview.pdf) | Revenue, orders and sales trends |
+| [Product Performance and Category Analysis](dashboards/ecommerce/Product_Performance_%26_category_analysis.pdf) | Product categories and revenue rankings |
+| [Customer Insights and RFM Segmentation](dashboards/ecommerce/Customer_Insights_%26_RFM_segmentation.pdf) | Customer behavior and segmentation |
 
 ### Key Performance Indicators
 
@@ -47,28 +49,48 @@ The documented POC dashboard showed the following values.
 
 Values reflect the dashboard's configured queries and filters. Dashboard totals may differ from unfiltered Gold table counts.
 
-### Analytical Visualizations
+### 3.1 Sales Performance Overview
 
-The dashboard includes
+The sales report provides an executive view of order activity and revenue trends.
+
+Key visualizations include
 
 - Revenue and order KPI cards
 - Monthly revenue trends
-- Product category revenue rankings
 - Revenue by customer state
-- Customer segmentation
-- Monthly revenue by product category
+- Product category revenue rankings
+- Average order value
+- Freight cost analysis
 
-### Customer Segmentation
+[View Sales Performance Overview PDF](dashboards/ecommerce/Sales_Performance_Overview.pdf)
 
-RFM analysis evaluates customer behavior across three measures.
+### 3.2 Product Performance and Category Analysis
+
+The product report supports analysis of product categories and their contribution to sales.
+
+Key analytical use cases include
+
+- Product category revenue
+- Leading categories by revenue
+- Monthly revenue by category
+- Order volume by category
+- Product performance comparison
+
+[View Product Performance PDF](dashboards/ecommerce/Product_Performance_%26_category_analysis.pdf)
+
+### 3.3 Customer Insights and RFM Segmentation
+
+The customer report presents customer segments and purchasing behavior.
+
+RFM analysis evaluates customers across three measures.
 
 | Measure | Meaning |
 |---|---|
-| Recency | Time since the customer's most recent purchase |
+| Recency | Time since the most recent purchase |
 | Frequency | Number of purchases within the analysis period |
-| Monetary | Amount spent by the customer |
+| Monetary | Amount spent within the analysis period |
 
-The dashboard uses customer segments such as
+The POC dashboard includes segments such as
 
 - Champions
 - Loyal
@@ -77,9 +99,11 @@ The dashboard uses customer segments such as
 - New Customers
 - Lost / Dormant
 
-### Gold Tables Used
+The POC uses `customer_id` as the customer business key. The source's `customer_unique_id` was not retained, which limits repeat-customer analysis across orders.
 
-Relevant Gold tables include
+[View Customer Insights PDF](dashboards/ecommerce/Customer_Insights_%26_RFM_segmentation.pdf)
+
+### Relevant Gold Tables
 
 - `fact_order`
 - `fact_order_item`
@@ -90,7 +114,7 @@ Relevant Gold tables include
 
 ### Dashboard Filters
 
-The POC dashboard includes filters for
+The documented dashboard includes filters for
 
 - Customer segment
 - Customer state
@@ -99,32 +123,20 @@ The POC dashboard includes filters for
 - RFM score range
 - Product category
 
-### Dashboard Screenshot
-
-Add the executive dashboard screenshot to
-
-`docs/images/ecommerce-dashboard.png`
-
-Once the image is available, embed it using
-
-```markdown
-![E-Commerce Executive Dashboard](images/ecommerce-dashboard.png)
-```
-
 ## 4. Marketing Funnel Analytics Dashboard
 
 ### Business Objective
 
-Analyze lead acquisition, conversion performance, business segments and revenue trends.
+Analyze lead acquisition, conversion performance, business segments and declared seller revenue profiles.
 
-### Dashboard Pages
+### Dashboard Reports
 
-| Page | Purpose |
+| Report | Business Focus |
 |---|---|
-| Executive Overview | Monitor lead volume, conversions and revenue |
-| Revenue and Trends | Analyze revenue over time |
-| Lead Origin Deep Dive | Compare acquisition channels |
-| Conversion and Funnel Analysis | Evaluate lead-to-deal conversion |
+| [Executive Overview](dashboards/marketing/Executive_Overview.pdf) | Lead volume, conversions and revenue metrics |
+| [Revenue and Trends](dashboards/marketing/Revenue_%26_Trends.pdf) | Revenue profiles and trends over time |
+| [Lead Origin Deep Dive](dashboards/marketing/Lead_Origin_Deep_Dive.pdf) | Acquisition-channel analysis |
+| [Conversion and Funnel Analysis](dashboards/marketing/Conversion_%26_Funnel_Analysis.pdf) | Lead-to-deal conversion performance |
 
 ### Key Performance Indicators
 
@@ -141,20 +153,38 @@ The documented POC dashboard showed the following values.
 
 Values reflect the documented dashboard export and its query definitions.
 
-### Analytical Visualizations
+The Gold model also contains `declared_monthly_revenue`, which represents a seller's reported revenue profile. Its sum should be distinguished from actual marketplace sales revenue.
 
-The dashboard includes
+### 4.1 Executive Overview
+
+The executive report summarizes marketing funnel performance.
+
+Key visualizations include
 
 - Marketing qualified lead count
 - Won deal count
-- Lead conversion rate
+- Conversion rate
+- Revenue trends
+- Monthly leads versus deals won
+
+[View Executive Overview PDF](dashboards/marketing/Executive_Overview.pdf)
+
+### 4.2 Revenue and Trends
+
+This report supports analysis of revenue-related metrics over time and across acquisition channels.
+
+Analytical use cases include
+
 - Monthly revenue trends
 - Revenue by lead origin
-- Monthly leads versus deals won
-- Acquisition-channel analysis
-- Conversion analysis
+- Business segment comparisons
+- Declared seller revenue profiles
 
-### Lead Acquisition Channels
+[View Revenue and Trends PDF](dashboards/marketing/Revenue_%26_Trends.pdf)
+
+### 4.3 Lead Origin Deep Dive
+
+This report compares lead acquisition channels.
 
 The dataset includes origins such as
 
@@ -166,9 +196,23 @@ The dataset includes origins such as
 - Direct traffic
 - Other
 
-### Gold Tables Used
+[View Lead Origin Deep Dive PDF](dashboards/marketing/Lead_Origin_Deep_Dive.pdf)
 
-Relevant Gold tables include
+### 4.4 Conversion and Funnel Analysis
+
+This report focuses on lead progression and conversion outcomes.
+
+Analytical use cases include
+
+- Lead-to-deal conversion rate
+- Converted versus unconverted leads
+- Conversion trends
+- Time to conversion
+- Conversion by acquisition channel
+
+[View Conversion and Funnel Analysis PDF](dashboards/marketing/Conversion_%26_Funnel_Analysis.pdf)
+
+### Relevant Gold Tables
 
 - `fact_marketing_funnel`
 - `dim_lead`
@@ -183,7 +227,7 @@ The conversion rate measures the proportion of qualified leads that converted in
 Conversion Rate = Won Leads / Total Qualified Leads × 100
 ```
 
-When calculating this metric, use a consistent lead population and reporting period.
+Use a consistent lead population and reporting period when calculating this metric.
 
 ### Dashboard Filters
 
@@ -191,18 +235,6 @@ The documented dashboard includes filters for
 
 - Lead origin
 - Year and month
-
-### Dashboard Screenshot
-
-Add the marketing dashboard screenshot to
-
-`docs/images/marketing-dashboard.png`
-
-Once the image is available, embed it using
-
-```markdown
-![Marketing Funnel Analytics Dashboard](images/marketing-dashboard.png)
-```
 
 ## 5. Dashboard Data Flow
 
@@ -231,7 +263,7 @@ The POC recorded
 
 The documented dashboard lead and won-deal totals aligned with these counts after rounding.
 
-Additional validation can be performed through Athena.
+### Example Athena Validation Query
 
 ```sql
 SELECT
@@ -257,10 +289,31 @@ The dashboards demonstrate how the lakehouse supports
 - Marketing acquisition analysis
 - Lead conversion tracking
 
-## 8. Related Documentation
+## 8. Dashboard Report Repository
+
+All seven exported reports are stored under `docs/dashboards/`.
+
+```text
+dashboards/
+├── ecommerce/
+│   ├── Customer_Insights_&_RFM_segmentation.pdf
+│   ├── Product_Performance_&_category_analysis.pdf
+│   └── Sales_Performance_Overview.pdf
+└── marketing/
+    ├── Conversion_&_Funnel_Analysis.pdf
+    ├── Executive_Overview.pdf
+    ├── Lead_Origin_Deep_Dive.pdf
+    └── Revenue_&_Trends.pdf
+```
+
+These PDFs provide a static view of the QuickSight dashboards developed during the POC.
+
+## 9. Related Documentation
 
 - [Project README](../README.md)
 - [Architecture](architecture.md)
 - [Gold Data Model](data-model.md)
 - [Data Quality](data-quality.md)
 - [Operations Runbook](operations-runbook.md)
+- [E-commerce Analytics SQL](../sql/analytics/ecommerce_analytics.sql)
+- [Marketing Analytics SQL](../sql/analytics/marketing_analytics.sql)

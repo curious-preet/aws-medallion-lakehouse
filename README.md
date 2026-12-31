@@ -272,7 +272,6 @@ aws-medallion-lakehouse/
 │   ├── architecture.md
 │   ├── data-model.md
 │   ├── orchestration.md
-│   └── images/
 └── tests/
 ```
 
